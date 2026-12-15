@@ -1,0 +1,89 @@
+table Dim_Meters
+	lineageTag: 66575f11-3755-4e51-8bad-1671c25e9466
+
+	column Meter_ID
+		dataType: string
+		lineageTag: 2bf22386-3ab0-4a7b-a69e-f892a6393bbb
+		summarizeBy: none
+		sourceColumn: Meter_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility_Name
+		dataType: string
+		lineageTag: 12096f5f-9eea-4ecd-b962-e18f80852b86
+		summarizeBy: none
+		sourceColumn: Facility_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 3ac0e55d-1c4f-4980-bc58-5fe9c37909f8
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: string
+		lineageTag: c3a7adcb-98a5-4937-ac6a-bf0c9c3f0fcb
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: f7cfdf96-e899-473a-b5ba-83bdae843acc
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sanctioned_Load_kW
+		dataType: int64
+		formatString: 0
+		lineageTag: a7cb9a51-3c44-4550-a5d2-95f7c04dec8d
+		summarizeBy: sum
+		sourceColumn: Sanctioned_Load_kW
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meter_Type
+		dataType: string
+		lineageTag: c6abf671-cdd1-463d-bed2-4c27b351d7c6
+		summarizeBy: none
+		sourceColumn: Meter_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Install_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2fc614c5-fb83-4e4f-9f77-125cf6cd733b
+		summarizeBy: none
+		sourceColumn: Install_Date
+
+		variation Variation
+			isDefault
+			relationship: 575e776e-9eb7-459a-9a31-d8ed0559ff16
+			defaultHierarchy: LocalDateTable_ef4ffaa0-b51d-4576-b270-a95f335e9d2b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Meters = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\3rd sem DSU\Anudip\Electricity Consumption Analysis\Electricity_Consumption_Analysis_Dataset.xlsx"), null, true),
+				    Dim_Meters_Sheet = Source{[Item="Dim_Meters",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Meters_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Meter_ID", type text}, {"Facility_Name", type text}, {"Sector", type text}, {"Zone", type text}, {"City", type text}, {"Sanctioned_Load_kW", Int64.Type}, {"Meter_Type", type text}, {"Install_Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

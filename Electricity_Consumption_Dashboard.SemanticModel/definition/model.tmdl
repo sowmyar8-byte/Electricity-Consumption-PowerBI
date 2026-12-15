@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact_Consumption","Dim_Tariff","Dim_Meters","Dim_Date","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Consumption
+ref table DateTableTemplate_97a82aef-210e-453a-a80d-cdf4a5b83820
+ref table Dim_Tariff
+ref table Dim_Meters
+ref table LocalDateTable_ef4ffaa0-b51d-4576-b270-a95f335e9d2b
+ref table Dim_Date
+ref table LocalDateTable_62763bb3-7815-4956-8381-abe230042049
+ref table LocalDateTable_ca37ab8e-ee4b-4778-8e55-f62f5f48b4f6
+ref table _Measures
+
+ref cultureInfo en-US
+

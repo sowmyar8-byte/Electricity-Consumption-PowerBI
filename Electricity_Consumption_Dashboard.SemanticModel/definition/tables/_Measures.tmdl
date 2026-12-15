@@ -1,0 +1,77 @@
+table _Measures
+	lineageTag: 83fc95e7-24aa-4211-8fad-0af19c1d4da3
+
+	measure 'Gross Consumption (kWh)' = SUM(Fact_Consumption[Total_Consumption_kWh])
+		formatString: #,##0
+		lineageTag: 10000001-0001-4000-8000-000000000001
+
+	measure 'Solar Offset (kWh)' = SUM(Fact_Consumption[Solar_Offset_kWh])
+		formatString: #,##0
+		lineageTag: 10000001-0002-4000-8000-000000000002
+
+	measure 'Net Grid (kWh)' = SUM(Fact_Consumption[Net_Grid_kWh])
+		formatString: #,##0
+		lineageTag: 10000001-0003-4000-8000-000000000003
+
+	measure 'Solar Offset %' = DIVIDE([Solar Offset (kWh)], [Gross Consumption (kWh)], 0)
+		formatString: 0.0%
+		lineageTag: 10000001-0004-4000-8000-000000000004
+
+	measure 'Total Energy Cost (INR)' = SUM(Fact_Consumption[Total_Bill_INR])
+		formatString: ₹#,##0
+		lineageTag: 10000001-0005-4000-8000-000000000005
+
+	measure 'Avg Cost per kWh' = DIVIDE([Total Energy Cost (INR)], [Net Grid (kWh)], 0)
+		formatString: ₹#,##0.00
+		lineageTag: 10000001-0006-4000-8000-000000000006
+
+	measure 'Total PF Penalty (INR)' = SUM(Fact_Consumption[PF_Penalty_INR])
+		formatString: ₹#,##0
+		lineageTag: 10000001-0007-4000-8000-000000000007
+
+	measure 'Avg Power Factor' = AVERAGE(Fact_Consumption[Power_Factor])
+		formatString: 0.000
+		lineageTag: 10000001-0008-4000-8000-000000000008
+
+	measure 'Max Peak Demand (kW)' = MAX(Fact_Consumption[Peak_Demand_kW])
+		formatString: #,##0.0
+		lineageTag: 10000001-0009-4000-8000-000000000009
+
+	measure 'Load Utilization %' = DIVIDE(AVERAGE(Fact_Consumption[Peak_Demand_kW]), AVERAGE(Dim_Meters[Sanctioned_Load_kW]), 0)
+		formatString: 0.0%
+		lineageTag: 10000001-0010-4000-8000-000000000010
+
+	measure 'Total CO2 (Tons)' = DIVIDE(SUM(Fact_Consumption[CO2_Emissions_kg]), 1000, 0)
+		formatString: #,##0.0
+		lineageTag: 10000001-0011-4000-8000-000000000011
+
+	measure 'Total Outage Hours' = DIVIDE(SUM(Fact_Consumption[Outage_Minutes]), 60, 0)
+		formatString: #,##0.0
+		lineageTag: 10000001-0012-4000-8000-000000000012
+
+	measure 'YoY Consumption Growth %' = VAR CurrentKWh = [Net Grid (kWh)] VAR PrevKWh = CALCULATE([Net Grid (kWh)], SAMEPERIODLASTYEAR(Dim_Date[Date])) RETURN DIVIDE(CurrentKWh - PrevKWh, PrevKWh, 0)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 10000001-0013-4000-8000-000000000013
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: cbebe507-2a8e-401d-9d39-185f030da6e7
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

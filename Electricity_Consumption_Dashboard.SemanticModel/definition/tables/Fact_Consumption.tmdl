@@ -1,0 +1,170 @@
+table Fact_Consumption
+	lineageTag: 47207789-263b-4189-a345-cc6930cc7dd3
+
+	column Reading_ID
+		dataType: string
+		lineageTag: 54360abc-153d-4712-871a-5a3f5d4bba5d
+		summarizeBy: none
+		sourceColumn: Reading_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0655ae47-474d-489b-bedf-2a62d9867eb9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Meter_ID
+		dataType: string
+		lineageTag: 9e3a1572-846d-48e9-a182-38793ff1fe83
+		summarizeBy: none
+		sourceColumn: Meter_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 3d51b87a-897d-4b7f-a79d-e10e502bb470
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time_Slot
+		dataType: string
+		lineageTag: 7da9dd74-9522-44ed-97bd-c9c1081a3a9f
+		summarizeBy: none
+		sourceColumn: Time_Slot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Consumption_kWh
+		dataType: double
+		lineageTag: ab76774e-a4c1-49f5-b831-f2d65a821970
+		summarizeBy: sum
+		sourceColumn: Total_Consumption_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Solar_Offset_kWh
+		dataType: double
+		lineageTag: 20fb538c-1099-4e08-9582-af73a32cbd28
+		summarizeBy: sum
+		sourceColumn: Solar_Offset_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Net_Grid_kWh
+		dataType: double
+		lineageTag: 703aab78-9d6c-44db-accb-07c8c19978e7
+		summarizeBy: sum
+		sourceColumn: Net_Grid_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Peak_Demand_kW
+		dataType: double
+		lineageTag: e8aa3879-1c00-48b4-9bbd-2ca2260abf7c
+		summarizeBy: sum
+		sourceColumn: Peak_Demand_kW
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Power_Factor
+		dataType: double
+		lineageTag: f6958b0b-8a74-4058-943c-09214dd172cd
+		summarizeBy: sum
+		sourceColumn: Power_Factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ambient_Temp_C
+		dataType: double
+		lineageTag: 02d4b01d-d55c-4ff8-a0ca-3d65b18fb36b
+		summarizeBy: sum
+		sourceColumn: Ambient_Temp_C
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Outage_Minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cc8ba33-a88f-4b30-8a55-59192d62fb30
+		summarizeBy: sum
+		sourceColumn: Outage_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Applied_Rate_INR
+		dataType: double
+		lineageTag: 7374dee3-ecbe-4365-a0e9-e6a061412713
+		summarizeBy: sum
+		sourceColumn: Applied_Rate_INR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PF_Penalty_INR
+		dataType: double
+		lineageTag: 857cf25d-8908-4033-a6bb-6c54902dd8ac
+		summarizeBy: sum
+		sourceColumn: PF_Penalty_INR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Bill_INR
+		dataType: double
+		lineageTag: 884064cb-51e7-47fd-a4e8-37a447a97109
+		summarizeBy: sum
+		sourceColumn: Total_Bill_INR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CO2_Emissions_kg
+		dataType: double
+		lineageTag: deaea0a3-7fd6-412a-aa13-5ef7efb16748
+		summarizeBy: sum
+		sourceColumn: CO2_Emissions_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Consumption = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\3rd sem DSU\Anudip\Electricity Consumption Analysis\Electricity_Consumption_Analysis_Dataset.xlsx"), null, true),
+				    Fact_Consumption_Sheet = Source{[Item="Fact_Consumption",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Fact_Consumption_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Reading_ID", type text}, {"Date", type date}, {"Meter_ID", type text}, {"Sector", type text}, {"Time_Slot", type text}, {"Total_Consumption_kWh", type number}, {"Solar_Offset_kWh", type number}, {"Net_Grid_kWh", type number}, {"Peak_Demand_kW", type number}, {"Power_Factor", type number}, {"Ambient_Temp_C", type number}, {"Outage_Minutes", Int64.Type}, {"Applied_Rate_INR", type number}, {"PF_Penalty_INR", type number}, {"Total_Bill_INR", type number}, {"CO2_Emissions_kg", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

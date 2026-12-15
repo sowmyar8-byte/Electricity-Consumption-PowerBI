@@ -1,0 +1,111 @@
+table Dim_Date
+	lineageTag: 9154d4f9-8374-4817-a2b4-723dda642965
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 71e74ad3-5173-4452-99e4-23372cd9336b
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 0f533065-9efd-4bac-acda-50c896d5a7e2
+			defaultHierarchy: LocalDateTable_62763bb3-7815-4956-8381-abe230042049.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c4de4a13-eb2a-4dba-80f2-37d73bb16f6e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: ca93b8cb-94f3-4da8-8c8a-1a07d8b742ff
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: 73585ba9-f38c-403b-b271-b58b750a7994
+		summarizeBy: sum
+		sourceColumn: Month_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		lineageTag: 28d2f429-2ef1-42f8-b0ec-b23c2c8e34d6
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: Month_Num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Month
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: 15af6587-212a-4338-abf5-bb66ed5ec536
+		summarizeBy: none
+		sourceColumn: Year_Month
+
+		variation Variation
+			isDefault
+			relationship: 1da006d5-435a-43c4-8416-fae2d54f1f9a
+			defaultHierarchy: LocalDateTable_ca37ab8e-ee4b-4778-8e55-f62f5f48b4f6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day_Name
+		dataType: string
+		lineageTag: 4c74bf26-d62d-4f7f-b48c-a800eed4f78c
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekend
+		dataType: string
+		lineageTag: 3cb5b3d7-e811-483d-9f7a-e52e3fef9497
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 7bd9920d-8cf5-4e76-aca0-5d3fb3fd92fd
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\3rd sem DSU\Anudip\Electricity Consumption Analysis\Electricity_Consumption_Analysis_Dataset.xlsx"), null, true),
+				    Dim_Date_Sheet = Source{[Item="Dim_Date",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Date_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month_Num", Int64.Type}, {"Month_Name", type text}, {"Year_Month", type date}, {"Day_Name", type text}, {"Is_Weekend", type text}, {"Season", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

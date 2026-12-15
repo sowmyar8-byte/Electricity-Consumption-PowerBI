@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Electricity_Consumption_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e80bf3b7-8bc7-408d-9d27-c910289a2e1f"
+  }
+}

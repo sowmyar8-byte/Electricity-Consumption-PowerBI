@@ -1,0 +1,27 @@
+relationship 575e776e-9eb7-459a-9a31-d8ed0559ff16
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Meters.Install_Date
+	toColumn: LocalDateTable_ef4ffaa0-b51d-4576-b270-a95f335e9d2b.Date
+
+relationship 0f533065-9efd-4bac-acda-50c896d5a7e2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Date
+	toColumn: LocalDateTable_62763bb3-7815-4956-8381-abe230042049.Date
+
+relationship 1da006d5-435a-43c4-8416-fae2d54f1f9a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Year_Month
+	toColumn: LocalDateTable_ca37ab8e-ee4b-4778-8e55-f62f5f48b4f6.Date
+
+relationship ffcdf991-a097-3d06-35af-0c11a419a21b
+	fromColumn: Fact_Consumption.Date
+	toColumn: Dim_Date.Date
+
+relationship 5ed33837-e451-5796-dfeb-42d21e323baf
+	fromColumn: Fact_Consumption.Meter_ID
+	toColumn: Dim_Meters.Meter_ID
+
+relationship e94559c5-7ed8-7f50-94fa-4dcd552d6aaa
+	fromColumn: Dim_Meters.Sector
+	toColumn: Dim_Tariff.Sector
+

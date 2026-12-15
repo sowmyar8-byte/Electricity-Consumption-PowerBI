@@ -1,0 +1,91 @@
+table Dim_Tariff
+	lineageTag: fd848be8-8f87-4aff-bffd-2a94d100c4ed
+
+	column Tariff_Code
+		dataType: string
+		lineageTag: 8c193042-7baa-4796-aaaf-47353f572718
+		summarizeBy: none
+		sourceColumn: Tariff_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 90853de9-466a-4e40-8e87-fda26bb3abe3
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base_Rate_INR_kWh
+		dataType: double
+		lineageTag: 075e371e-75f0-4910-9bad-e02cd3cd2c83
+		summarizeBy: none
+		sourceColumn: Base_Rate_INR_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Peak_Rate_INR_kWh
+		dataType: double
+		lineageTag: b2afca31-355d-4a5e-91fd-e2099f6284c2
+		summarizeBy: none
+		sourceColumn: Peak_Rate_INR_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OffPeak_Rate_INR_kWh
+		dataType: double
+		lineageTag: e88acd8d-8ef3-4a82-a83d-72293a4d6384
+		summarizeBy: none
+		sourceColumn: OffPeak_Rate_INR_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fixed_Demand_Charge_INR_kW
+		dataType: int64
+		formatString: 0
+		lineageTag: 948b6104-9353-4973-80b5-1f5d18444752
+		summarizeBy: none
+		sourceColumn: Fixed_Demand_Charge_INR_kW
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tax_Rate
+		dataType: double
+		lineageTag: a5131f1c-1800-425d-b2da-36037c380062
+		summarizeBy: none
+		sourceColumn: Tax_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Clean_Energy_Cess_INR_kWh
+		dataType: double
+		lineageTag: 6083d02b-75e2-48cf-bd23-97c55326af74
+		summarizeBy: none
+		sourceColumn: Clean_Energy_Cess_INR_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Tariff = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\3rd sem DSU\Anudip\Electricity Consumption Analysis\Electricity_Consumption_Analysis_Dataset.xlsx"), null, true),
+				    Dim_Tariff_Sheet = Source{[Item="Dim_Tariff",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Tariff_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Tariff_Code", type text}, {"Sector", type text}, {"Base_Rate_INR_kWh", type number}, {"Peak_Rate_INR_kWh", type number}, {"OffPeak_Rate_INR_kWh", type number}, {"Fixed_Demand_Charge_INR_kW", Int64.Type}, {"Tax_Rate", type number}, {"Clean_Energy_Cess_INR_kWh", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
